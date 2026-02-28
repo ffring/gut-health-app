@@ -99,7 +99,7 @@ export default function ReportPage() {
 
         {/* Mini score cards — flat Coral Club style */}
         <div
-          className={`mb-8 grid grid-cols-3 gap-3 transition-all delay-300 duration-700 ${
+          className={`mb-8 grid grid-cols-2 sm:grid-cols-3 gap-3 transition-all delay-300 duration-700 ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
           }`}
         >
@@ -149,7 +149,13 @@ export default function ReportPage() {
         {/* BLURRED SECTIONS */}
         <div className="relative">
           {/* Blur overlay */}
-          <div className="absolute inset-0 z-10 bg-white/60 backdrop-blur-[8px]" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-b from-white/40 via-white/70 to-white/90 backdrop-blur-[16px]" />
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none">
+            <div className="bg-white border border-[#EEEEEE] px-6 py-4 text-center shadow-sm">
+              <p className="font-heading text-xl text-[#36424C] mb-1 uppercase">Полный отчёт ждёт тебя</p>
+              <p className="text-sm text-[#8A949D]">Оставь контакты, чтобы разблокировать</p>
+            </div>
+          </div>
 
           <div className="space-y-4 pb-4" aria-hidden="true">
             {/* Recovery program */}
@@ -218,7 +224,7 @@ export default function ReportPage() {
           </div>
 
           {/* Benefits list */}
-          <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
+          <div className="mb-3 hidden sm:flex flex-wrap gap-x-4 gap-y-1">
             {benefits.slice(0, 3).map((b) => (
               <span key={b} className="flex items-center gap-1.5 text-xs text-[#8A949D]">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-[#2ECC71]">

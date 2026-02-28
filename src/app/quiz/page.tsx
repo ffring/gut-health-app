@@ -59,7 +59,7 @@ export default function QuizPage() {
   // Load from sessionStorage on mount
   useEffect(() => {
     try {
-      const saved = sessionStorage.getItem('quiz_answers_draft');
+      const saved = localStorage.getItem('quiz_answers_draft');
       if (saved) {
         const data = JSON.parse(saved);
         if (data.mainConcern) setMainConcern(data.mainConcern);
@@ -90,7 +90,7 @@ export default function QuizPage() {
       sex,
       ageRange,
     };
-    sessionStorage.setItem('quiz_answers_draft', JSON.stringify(draft));
+    localStorage.setItem('quiz_answers_draft', JSON.stringify(draft));
   }, [mainConcern, selectedSymptoms, energyLevel, skinCondition, waterIntake, junkFood, selectedPreviousAttempts, sex, ageRange]);
 
   const goToStep = useCallback((next: number, dir: 'forward' | 'back') => {
@@ -158,7 +158,7 @@ export default function QuizPage() {
       ageRange,
     };
     sessionStorage.setItem('quiz_answers', JSON.stringify(answers));
-    sessionStorage.removeItem('quiz_answers_draft');
+    localStorage.removeItem('quiz_answers_draft');
     trackEvent('quiz_completed', { answers });
     router.push('/loading');
   };
@@ -183,7 +183,7 @@ export default function QuizPage() {
       {/* Top bar */}
       <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm">
         {/* Progress bar */}
-        <div className="h-1 w-full bg-[#EEEEEE]">
+        <div className="h-1.5 w-full bg-[#EEEEEE]">
           <div
             className="h-full bg-[#006B5B] transition-all duration-500 ease-out"
             style={{ width: `${progress}%` }}
@@ -195,7 +195,7 @@ export default function QuizPage() {
           <button
             onClick={goBack}
             disabled={step === 1}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-[#8A949D] transition-all duration-300 hover:bg-[#EEEEEE] disabled:opacity-0"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#8A949D] transition-all duration-300 hover:bg-[#EEEEEE] disabled:opacity-0"
             aria-label="Назад"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -208,10 +208,10 @@ export default function QuizPage() {
               />
             </svg>
           </button>
-          <span className="text-xs font-medium uppercase tracking-wider text-[#8A949D]">
+          <span className="text-sm font-medium uppercase tracking-wider text-[#8A949D]">
             Шаг {step} из {TOTAL_STEPS}
           </span>
-          <div className="h-10 w-10" /> {/* Spacer */}
+          <div className="h-11 w-11" /> {/* Spacer */}
         </div>
       </div>
 
@@ -270,12 +270,12 @@ export default function QuizPage() {
                     }`}
                   >
                     <div
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-all duration-200 ${
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded border-2 transition-all duration-200 ${
                         selected ? 'border-[#006B5B] bg-[#006B5B]' : 'border-[#CCCCCC]'
                       }`}
                     >
                       {selected && (
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <svg width="14" height="14" viewBox="0 0 12 12" fill="none">
                           <path
                             d="M2.5 6L5 8.5L9.5 3.5"
                             stroke="white"
@@ -415,12 +415,12 @@ export default function QuizPage() {
                     }`}
                   >
                     <div
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-all duration-200 ${
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded border-2 transition-all duration-200 ${
                         selected ? 'border-[#006B5B] bg-[#006B5B]' : 'border-[#CCCCCC]'
                       }`}
                     >
                       {selected && (
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <svg width="14" height="14" viewBox="0 0 12 12" fill="none">
                           <path
                             d="M2.5 6L5 8.5L9.5 3.5"
                             stroke="white"

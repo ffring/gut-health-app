@@ -9,7 +9,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   useEffect(() => {
     try {
-      const stored = sessionStorage.getItem('gut_health_lead') || sessionStorage.getItem('lead_data');
+      const stored = sessionStorage.getItem('gut_health_lead') || localStorage.getItem('gut_health_lead');
       if (stored) {
         const lead = JSON.parse(stored);
         if (lead.name) setUserName(lead.name);

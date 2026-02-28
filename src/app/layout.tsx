@@ -30,8 +30,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: '#006B5B',
 };
 
@@ -42,6 +40,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
+      <head>
+        <link rel="manifest" href="/gut-health-app/manifest.json" />
+        <link rel="apple-touch-icon" href="/gut-health-app/icon-192.png" />
+      </head>
       <body className={`${bebasNeue.variable} ${roboto.variable} font-sans antialiased`}>
         {children}
       </body>

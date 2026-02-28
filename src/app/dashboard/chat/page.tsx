@@ -46,7 +46,7 @@ export default function ChatPage() {
 
   useEffect(() => {
     try {
-      const stored = sessionStorage.getItem('gut_health_lead');
+      const stored = sessionStorage.getItem('gut_health_lead') || localStorage.getItem('gut_health_lead');
       if (stored) {
         const lead = JSON.parse(stored);
         if (lead.name) setUserName(lead.name);
@@ -106,7 +106,7 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] md:h-screen max-w-4xl mx-auto">
+    <div className="flex flex-col h-[calc(100dvh-64px)] pb-20 md:pb-0 md:h-screen max-w-4xl mx-auto">
       {/* Header */}
       <div className="bg-surface border-b border-[#EEEEEE] px-4 py-3 flex items-center gap-3 shrink-0">
         <button

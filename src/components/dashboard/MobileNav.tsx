@@ -72,6 +72,7 @@ export default function MobileNav() {
             <Link
               key={tab.href}
               href={tab.href}
+              aria-current={active ? 'page' : undefined}
               className="flex flex-col items-center gap-0.5 px-2 py-1.5 text-center min-w-[60px] transition-colors"
             >
               {/* Icon — swap active/inactive version */}

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface NavItem {
   href: string;
@@ -25,6 +25,11 @@ interface TopNavProps {
 export default function TopNav({ userName }: TopNavProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
 
   const isActive = (href: string) => {
     if (href === '/dashboard') return pathname === '/dashboard';
@@ -55,7 +60,7 @@ export default function TopNav({ userName }: TopNavProps) {
 
           {/* Desktop nav links */}
           <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => {
+            {navItems.filter(item => !item.adminOnly).map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
@@ -122,7 +127,7 @@ export default function TopNav({ userName }: TopNavProps) {
             </div>
 
             {/* Nav links */}
-            {navItems.map((item) => {
+            {navItems.filter(item => !item.adminOnly).map((item) => {
               const active = isActive(item.href);
               return (
                 <Link

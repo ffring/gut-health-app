@@ -49,7 +49,9 @@ export default function WelcomePage() {
       {/* Hero image section */}
       <div className="relative h-[45vh] min-h-[320px] w-full overflow-hidden sm:h-[50vh]">
         <img
-          src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1400&q=80"
+          src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&q=80"
+          srcSet="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=70 400w, https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&q=75 800w, https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1400&q=80 1400w"
+          sizes="100vw"
           alt="Здоровое питание"
           className="h-full w-full object-cover"
         />
@@ -87,16 +89,19 @@ export default function WelcomePage() {
           <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.15em] text-[#8A949D]">
             Для кого
           </p>
-          <div className="flex gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:pb-0">
-            {chips.map((chip, i) => (
-              <div
-                key={i}
-                className="flex shrink-0 items-center gap-3 bg-white px-5 py-3.5 text-sm text-[#36424C] transition-colors duration-200 hover:bg-[#F0F0F0] sm:shrink"
-              >
-                <span className="text-lg">{chip.emoji}</span>
-                <span className="whitespace-nowrap sm:whitespace-normal">{chip.text}</span>
-              </div>
-            ))}
+          <div className="relative">
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-8 bg-gradient-to-l from-[#FBFBFB] to-transparent sm:hidden" />
+            <div className="flex gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:pb-0">
+              {chips.map((chip, i) => (
+                <div
+                  key={i}
+                  className="flex shrink-0 items-center gap-3 bg-white px-5 py-3.5 text-sm text-[#36424C] transition-colors duration-200 hover:bg-[#F0F0F0] sm:shrink"
+                >
+                  <span className="text-lg">{chip.emoji}</span>
+                  <span className="whitespace-nowrap sm:whitespace-normal">{chip.text}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -130,7 +135,7 @@ export default function WelcomePage() {
         {/* CTA — Coral accent */}
         <button
           onClick={handleStart}
-          className="group relative mb-5 w-full max-w-sm cursor-pointer bg-[#F76759] px-10 py-4 text-base font-medium uppercase tracking-wide text-white transition-all duration-300 hover:bg-[#e55a4d] active:scale-[0.98] sm:w-auto"
+          className="group relative mb-5 w-full cursor-pointer bg-[#F76759] px-10 py-4 text-base font-medium uppercase tracking-wide text-white transition-all duration-300 hover:bg-[#e55a4d] active:scale-[0.98] sm:max-w-sm sm:w-auto"
         >
           НАЧАТЬ ДИАГНОСТИКУ
         </button>

@@ -58,7 +58,7 @@ export default function ProductCard({ product, recommended = true }: ProductCard
         {/* CTA — text link, not button */}
         <button
           onClick={handleClick}
-          className="mt-3 text-sm text-primary font-medium hover:underline cursor-pointer text-left transition-colors"
+          className="mt-3 w-full bg-[#006B5B] text-white text-sm font-medium py-2.5 rounded-lg text-center active:opacity-90 transition-opacity cursor-pointer"
         >
           Подробнее &rarr;
         </button>

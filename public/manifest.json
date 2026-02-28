@@ -1,0 +1,23 @@
+{
+  "name": "Wellness Club — AI-диагностика ЖКТ",
+  "short_name": "Wellness Club",
+  "description": "Бесплатная AI-диагностика состояния ЖКТ за 2 минуты",
+  "start_url": "/gut-health-app/",
+  "scope": "/gut-health-app/",
+  "display": "standalone",
+  "background_color": "#FBFBFB",
+  "theme_color": "#006B5B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/gut-health-app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/gut-health-app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

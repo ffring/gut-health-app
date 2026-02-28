@@ -16,7 +16,7 @@ export default function ScoreCard({ icon, label, score }: ScoreCardProps) {
   const colors = getScoreColor(score);
 
   return (
-    <div className="relative bg-surface border border-[#EEEEEE] overflow-hidden min-w-[130px]">
+    <div className="relative bg-surface border border-[#EEEEEE] overflow-hidden w-full">
       {/* Top accent line */}
       <div className={`h-[2px] w-full ${colors.accent}`} />
 

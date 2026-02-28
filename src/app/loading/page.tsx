@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 import { loadingMessages } from '@/lib/quiz-data';
 import { mockReport } from '@/lib/mock-data';
 
-const TOTAL_DURATION = 20000; // 20 seconds fake timer
-const MESSAGE_INTERVAL = 3000;
+const TOTAL_DURATION = 12000; // 12 seconds fake timer
+const MESSAGE_INTERVAL = 2500;
 
 export default function LoadingPage() {
   const router = useRouter();
@@ -81,7 +81,7 @@ export default function LoadingPage() {
       setTimeout(() => {
         router.push('/report');
       }, 800);
-    }, 5000);
+    }, 12000);
 
     return () => clearTimeout(timer);
   }, [router]);
@@ -141,7 +141,7 @@ export default function LoadingPage() {
 
         {/* Sub text */}
         <p className="text-center text-xs text-[#8A949D]">
-          Обычно занимает 30–45 секунд
+          Подождите, пожалуйста...
         </p>
 
         {/* Decorative dots */}

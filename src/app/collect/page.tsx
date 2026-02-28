@@ -44,11 +44,11 @@ export default function CollectPage() {
   const canProceed = () => {
     switch (step) {
       case 1:
-        return name.trim().length >= 2;
+        return name.trim().length >= 3;
       case 2:
-        return phone.trim().length >= 10;
+        return phone.replace(/\D/g, '').length >= 11;
       case 3:
-        return email.includes('@') && email.includes('.');
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
       case 4:
         return birthDate.length > 0;
       default:
@@ -91,9 +91,9 @@ export default function CollectPage() {
       leadId,
     };
 
-    sessionStorage.setItem('lead_data', JSON.stringify(leadData));
-    sessionStorage.setItem('lead_id', leadId);
-    sessionStorage.setItem('gut_health_lead', JSON.stringify({ name, phone, email, birthDate, leadId }));
+    const leadJson = JSON.stringify({ name, phone, email, birthDate, leadId });
+    sessionStorage.setItem('gut_health_lead', leadJson);
+    localStorage.setItem('gut_health_lead', leadJson);
 
     trackEvent('lead_registered', {
       lead_id: leadId,
@@ -146,7 +146,7 @@ export default function CollectPage() {
   return (
     <div className="flex min-h-[100dvh] flex-col bg-[#FBFBFB]">
       {/* Progress bar */}
-      <div className="h-1 w-full bg-[#EEEEEE]">
+      <div className="h-1.5 w-full bg-[#EEEEEE]">
         <div
           className="h-full bg-[#006B5B] transition-all duration-500 ease-out"
           style={{ width: `${progress}%` }}
@@ -158,7 +158,7 @@ export default function CollectPage() {
         <button
           onClick={handleBack}
           disabled={step === 1}
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-[#8A949D] transition-all duration-300 hover:bg-[#EEEEEE] disabled:opacity-0"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-[#8A949D] transition-all duration-300 hover:bg-[#EEEEEE] disabled:opacity-0"
           aria-label="Назад"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -171,7 +171,7 @@ export default function CollectPage() {
             />
           </svg>
         </button>
-        <span className="ml-auto text-xs font-medium text-[#8A949D] tracking-wider uppercase">
+        <span className="ml-auto text-sm font-medium text-[#8A949D] tracking-wider uppercase">
           Шаг {step} из {TOTAL_STEPS}
         </span>
       </div>
@@ -216,7 +216,19 @@ export default function CollectPage() {
                   ref={inputRef}
                   type="tel"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => {
+                    let val = e.target.value.replace(/\D/g, '');
+                    if (val.startsWith('8')) val = '7' + val.slice(1);
+                    if (!val.startsWith('7') && val.length > 0) val = '7' + val;
+                    let formatted = '';
+                    if (val.length > 0) formatted = '+' + val[0];
+                    if (val.length > 1) formatted += ' (' + val.slice(1, 4);
+                    if (val.length > 4) formatted += ') ' + val.slice(4, 7);
+                    if (val.length > 7) formatted += '-' + val.slice(7, 9);
+                    if (val.length > 9) formatted += '-' + val.slice(9, 11);
+                    if (val.length > 1 && val.length <= 4) formatted += ')';
+                    setPhone(formatted || '');
+                  }}
                   onKeyDown={handleKeyDown}
                   placeholder="+7 (___) ___-__-__"
                   autoComplete="tel"
